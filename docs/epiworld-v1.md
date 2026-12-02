@@ -642,14 +642,15 @@ cached hazard; UofUEpiBio/epiworld#389), against epiworld 0.17.1. The
 runners are unchanged; the reports are re-rendered.
 
 - **No ratio grew by more than 10% from 6a.** Six of the eight simulate
-  ratios fell (by 2% to 7%) and two rose by 2% or less: scenario_00 at
+  ratios fell (by 1.8% to 6.5%) and two rose by 1.8% or less: scenario_00 at
   10,000 and 100,000 went from 1.30 and 1.31 to 1.22, and scenario_04
   from 1.28 to 1.21, the hazard cache and the cheaper `log1m()` at work
   (6a's note profiled `log1p` at 34 million of scenario_04's 1.33 billion
   instructions).
 - **Results are the same as at 6a.** Every median attack rate is unchanged
-  (scenario_00 at 10,000: 0.397; scenario_04: 0.623): the cache and
-  `log1m()` change no draw in these scenarios.
+  (scenario_00 at 10,000: 0.397; scenario_04: 0.623), as expected: the
+  cache returns the same hazards, and `log1m()` differs from `log1p` only
+  in the last bits.
 - **Against 3d-3b**, the last stage at parity, the simulate ratios are
   between +7% and +44% (6a: +9% to +52%). The largest is scenario_04 (0.84
   to 1.21), which has larger outbreaks by design since 6a; the small
