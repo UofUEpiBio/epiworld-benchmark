@@ -208,6 +208,14 @@ measure.
 | 6a | 1.0.0+gbb78cbb | 02 | 100,000 | 0.00927, 0.00983 | 1.06 | 0.013, 0.0104 | 0.80 | 43, 39 | 0.90 | 0.014, 0.014 |
 | 6a | 1.0.0+gbb78cbb | 03 | 1,000,000 | 0.0289, 0.0313 | 1.08 | 0.154, 0.112 | 0.73 | 352, 253 | 0.72 | 0.006, 0.007 |
 | 6a | 1.0.0+gbb78cbb | 04 | 165,865 | 0.235, 0.301 | 1.28 | 0.0202, 0.0141 | 0.70 | 90, 52 | 0.57 | 0.622, 0.623 |
+| 6b | 1.0.0+g7d731a6 | 00 | 10,000 | 0.00469, 0.00572 | 1.22 | 0.00123, 0.00103 | 0.84 | 8, 7 | 0.80 | 0.385, 0.397 |
+| 6b | 1.0.0+g7d731a6 | 00 | 100,000 | 0.00849, 0.0104 | 1.22 | 0.0115, 0.00911 | 0.80 | 38, 29 | 0.77 | 0.060, 0.060 |
+| 6b | 1.0.0+g7d731a6 | 01 | 10,000 | 0.00233, 0.00279 | 1.20 | 0.0012, 0.00102 | 0.85 | 8, 8 | 0.93 | 0.119, 0.119 |
+| 6b | 1.0.0+g7d731a6 | 01 | 100,000 | 0.00855, 0.00891 | 1.04 | 0.0119, 0.00948 | 0.80 | 43, 39 | 0.89 | 0.014, 0.014 |
+| 6b | 1.0.0+g7d731a6 | 02 | 10,000 | 0.0023, 0.00278 | 1.21 | 0.0012, 0.00102 | 0.84 | 8, 8 | 0.98 | 0.119, 0.119 |
+| 6b | 1.0.0+g7d731a6 | 02 | 100,000 | 0.00847, 0.00914 | 1.08 | 0.0118, 0.00946 | 0.81 | 43, 39 | 0.90 | 0.014, 0.014 |
+| 6b | 1.0.0+g7d731a6 | 03 | 1,000,000 | 0.0269, 0.0282 | 1.05 | 0.13, 0.104 | 0.80 | 352, 253 | 0.72 | 0.006, 0.007 |
+| 6b | 1.0.0+g7d731a6 | 04 | 165,865 | 0.191, 0.232 | 1.21 | 0.0149, 0.012 | 0.81 | 90, 52 | 0.57 | 0.622, 0.623 |
 <!-- history:end -->
 
 ## Notes by stage
@@ -625,3 +633,26 @@ epiworld 0.17.1. The runners are unchanged; the reports are re-rendered.
 - **Against 3d-3b**, the last stage at parity, the simulate ratios are now
   between +9% and +52%. Part of that is the larger outbreaks, which
   independent exposures cause by design.
+
+### 6b
+
+epiworld `v1-layers` at `7d731a63` (Phase 6b: the contact-layer docs, the
+migration guide, `epiworld::math` with epiworld's own `log1m()`, and the
+cached hazard; UofUEpiBio/epiworld#389), against epiworld 0.17.1. The
+runners are unchanged; the reports are re-rendered.
+
+- **No ratio grew by more than 10% from 6a.** Six of the eight simulate
+  ratios fell (by 1.8% to 6.5%) and two rose by 1.8% or less: scenario_00 at
+  10,000 and 100,000 went from 1.30 and 1.31 to 1.22, and scenario_04
+  from 1.28 to 1.21, the hazard cache and the cheaper `log1m()` at work
+  (6a's note profiled `log1p` at 34 million of scenario_04's 1.33 billion
+  instructions).
+- **Results are the same as at 6a.** Every median attack rate is unchanged
+  (scenario_00 at 10,000: 0.397; scenario_04: 0.623), as expected: the
+  cache returns the same hazards, and `log1m()` differs from `log1p` only
+  in the last bits.
+- **Against 3d-3b**, the last stage at parity, the simulate ratios are
+  between +7% and +44% (6a: +9% to +52%). The largest is scenario_04 (0.84
+  to 1.21), which has larger outbreaks by design since 6a; the small
+  scenarios are 18-21% slower, as they were at Phase 5, before the rule
+  changed.

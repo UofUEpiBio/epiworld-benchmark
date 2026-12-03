@@ -42,8 +42,8 @@ in seconds, in every scenario and size:
 
 | Engine | 00 (10k) | 00 (100k) | 01 (10k) | 01 (100k) | 02 (10k) | 02 (100k) | 03 (1M) | 04 (165,865) |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| epiworld | 0.0046 | 0.0089 | 0.0025 | 0.0090 | 0.0023 | 0.0093 | 0.0289 | 0.2348 |
-| epiworld-v1 | 0.0060 | 0.0117 | 0.0030 | 0.0096 | 0.0029 | 0.0098 | 0.0313 | 0.3010 |
+| epiworld | 0.0047 | 0.0085 | 0.0023 | 0.0086 | 0.0023 | 0.0085 | 0.0269 | 0.1914 |
+| epiworld-v1 | 0.0057 | 0.0104 | 0.0028 | 0.0089 | 0.0028 | 0.0091 | 0.0282 | 0.2319 |
 | epiworldR | 0.0040 | 0.0080 | 0.0020 | 0.0070 | 0.0020 | 0.0070 | 0.0235 | 0.1570 |
 | epiworldpy | 0.0041 | 0.0073 | 0.0020 | 0.0060 | 0.0020 | 0.0060 | 0.0271 | 0.1516 |
 | covasim | 0.0624 | 0.3241 | 0.0619 | 0.3337 | 0.0613 | 0.3338 | 3.1438 | 0.5624 |
@@ -68,23 +68,23 @@ seed:
 
 | Wrapper | 00 (10k) | 00 (100k) | 01 (10k) | 01 (100k) | 02 (10k) | 02 (100k) | 03 (1M) | 04 (165,865) |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| epiworldpy | 0.89 | 0.84 | 0.78 | 0.65 | 0.84 | 0.62 | 0.94 | 0.65 |
-| epiworldR | 0.97 | 0.93 | 0.82 | 0.74 | 0.90 | 0.71 | 0.83 | 0.67 |
+| epiworldpy | 0.88 | 0.87 | 0.85 | 0.69 | 0.85 | 0.71 | 1.01 | 0.79 |
+| epiworldR | 0.96 | 0.96 | 0.88 | 0.80 | 0.93 | 0.77 | 0.88 | 0.82 |
 
 In the simulation itself the language layer costs nothing measurable:
-neither wrapper is ever more than -3% slower than the C++ runner, and
+neither wrapper is ever more than 1% slower than the C++ runner, and
 epiworldpy is often faster. Where the C++ runner is slowest, in
 scenarios 01 and 02 at 100,000 agents, the cause is memory allocation in
 the C++ runner, not the wrappers (see scenario 01’s report). Outside the
 simulation the wrappers cost something: at 100,000 agents, building the
-model takes the C++ runner 0.013 seconds, against 0.028 for epiworldR
+model takes the C++ runner 0.011 seconds, against 0.028 for epiworldR
 and 0.033 for epiworldpy, which first convert the edge list into their
 own types.
 
 ### Why the two fastest engines differ
 
 In scenarios 00 to 02, epiworld and ixa are the two fastest engines, and
-epiworld is faster per replicate: in scenario 00, ixa takes 1.4 and 3.7
+epiworld is faster per replicate: in scenario 00, ixa takes 1.4 and 3.9
 times as long as the C++ runner at 10,000 and 100,000 agents. Both
 engines’ daily work follows the outbreak, through push-based
 transmission in epiworld (since 0.16.1, with the push/pull choice
@@ -165,7 +165,7 @@ From 100,000 to 1,000,000 agents:
   every day.
 
 Building the model once from the edge list, which a user pays once per
-network however many replicates follow, takes the C++ runner 0.15
+network however many replicates follow, takes the C++ runner 0.13
 seconds at 1,000,000 agents, several times one of its replicates, and
 EoN and epydemic 3.6 and 3.6 seconds for their NetworkX graphs.
 
@@ -178,8 +178,8 @@ scenario:
 
 | Engine | Vaccine (01 / 00), 10k | Vaccine (01 / 00), 100k | Outputs (02 / 01), 10k | Outputs (02 / 01), 100k |
 |:---|---:|---:|---:|---:|
-| epiworld | 0.54 | 1.06 | 0.93 | 1.02 |
-| epiworld-v1 | 0.51 | 0.83 | 0.95 | 1.05 |
+| epiworld | 0.50 | 1.02 | 0.99 | 0.99 |
+| epiworld-v1 | 0.48 | 0.85 | 1.00 | 1.01 |
 | epiworldR | 0.50 | 0.87 | 1.00 | 1.00 |
 | epiworldpy | 0.50 | 0.81 | 1.00 | 1.00 |
 | covasim | 0.99 | 1.03 | 1.00 | 1.00 |

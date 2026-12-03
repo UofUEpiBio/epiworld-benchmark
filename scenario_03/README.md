@@ -1,6 +1,6 @@
 # Scenario 03: SEIRH at 1,000,000 agents
 
-2026-11-18
+2026-12-02
 
 - [Model](#model)
 - [Engine notes](#engine-notes)
@@ -81,9 +81,9 @@ None: every runner is scenario 00’s.
 | Engine      |  Agents | Runs | Median simulation (s) | Q1 (s) | Q3 (s) |
 |:------------|--------:|-----:|----------------------:|-------:|-------:|
 | epiworldR   | 1000000 |   20 |                 0.024 |  0.023 |  0.024 |
+| epiworld    | 1000000 |   20 |                 0.027 |  0.026 |  0.029 |
 | epiworldpy  | 1000000 |   20 |                 0.027 |  0.026 |  0.028 |
-| epiworld    | 1000000 |   20 |                 0.029 |  0.027 |  0.031 |
-| epiworld-v1 | 1000000 |   20 |                 0.031 |  0.029 |  0.033 |
+| epiworld-v1 | 1000000 |   20 |                 0.028 |  0.027 |  0.030 |
 | individual  | 1000000 |   20 |                 0.272 |  0.270 |  0.273 |
 | ixa         | 1000000 |   20 |                 0.373 |  0.359 |  0.390 |
 | Agents.jl   | 1000000 |   20 |                 0.727 |  0.688 |  0.802 |
@@ -109,8 +109,8 @@ epiworldR completed the simulation call faster.
 
 | Engine      |  Agents | Median time / epiworldR |      Q1 |      Q3 |
 |:------------|--------:|------------------------:|--------:|--------:|
-| epiworld    | 1000000 |                    1.21 |    1.11 |    1.28 |
-| epiworld-v1 | 1000000 |                    1.28 |    1.17 |    1.43 |
+| epiworld    | 1000000 |                    1.14 |    1.09 |    1.22 |
+| epiworld-v1 | 1000000 |                    1.19 |    1.10 |    1.26 |
 | epiworldpy  | 1000000 |                    1.15 |    1.10 |    1.21 |
 | covasim     | 1000000 |                  134.64 |  131.19 |  139.52 |
 | starsim     | 1000000 |                  471.29 |  453.60 |  484.84 |
@@ -132,9 +132,9 @@ the benchmark records the daily totals.</sub>
 
 | Engine | Agents | Read edges (s) | Build (s) | Simulate (s) | Build + simulate (s) |
 |:---|---:|---:|---:|---:|---:|
-| epiworld-v1 | 1000000 | 0.532 | 0.112 | 0.031 | 0.147 |
+| epiworld-v1 | 1000000 | 0.513 | 0.104 | 0.028 | 0.132 |
+| epiworld | 1000000 | 0.512 | 0.130 | 0.027 | 0.157 |
 | epiworldR | 1000000 | 0.815 | 0.155 | 0.024 | 0.178 |
-| epiworld | 1000000 | 0.537 | 0.154 | 0.029 | 0.185 |
 | ixa | 1000000 | 0.288 | 0.003 | 0.373 | 0.376 |
 | epiworldpy | 1000000 | 1.531 | 0.365 | 0.027 | 0.392 |
 | individual | 1000000 | 0.823 | 0.263 | 0.272 | 0.534 |
