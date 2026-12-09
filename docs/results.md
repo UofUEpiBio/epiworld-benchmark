@@ -42,8 +42,8 @@ in seconds, in every scenario and size:
 
 | Engine | 00 (10k) | 00 (100k) | 01 (10k) | 01 (100k) | 02 (10k) | 02 (100k) | 03 (1M) | 04 (165,865) |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| epiworld | 0.0047 | 0.0085 | 0.0023 | 0.0086 | 0.0023 | 0.0085 | 0.0269 | 0.1914 |
-| epiworld-v1 | 0.0057 | 0.0104 | 0.0028 | 0.0089 | 0.0028 | 0.0091 | 0.0282 | 0.2319 |
+| epiworld | 0.0057 | 0.0103 | 0.0027 | 0.0121 | 0.0028 | 0.0123 | 0.0324 | 0.2703 |
+| epiworld-v1 | 0.0068 | 0.0130 | 0.0031 | 0.0120 | 0.0032 | 0.0117 | 0.0360 | 0.3108 |
 | epiworldR | 0.0040 | 0.0080 | 0.0020 | 0.0070 | 0.0020 | 0.0070 | 0.0235 | 0.1570 |
 | epiworldpy | 0.0041 | 0.0073 | 0.0020 | 0.0060 | 0.0020 | 0.0060 | 0.0271 | 0.1516 |
 | covasim | 0.0624 | 0.3241 | 0.0619 | 0.3337 | 0.0613 | 0.3338 | 3.1438 | 0.5624 |
@@ -68,23 +68,23 @@ seed:
 
 | Wrapper | 00 (10k) | 00 (100k) | 01 (10k) | 01 (100k) | 02 (10k) | 02 (100k) | 03 (1M) | 04 (165,865) |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| epiworldpy | 0.88 | 0.87 | 0.85 | 0.69 | 0.85 | 0.71 | 1.01 | 0.79 |
-| epiworldR | 0.96 | 0.96 | 0.88 | 0.80 | 0.93 | 0.77 | 0.88 | 0.82 |
+| epiworldpy | 0.74 | 0.73 | 0.72 | 0.49 | 0.71 | 0.48 | 0.82 | 0.57 |
+| epiworldR | 0.82 | 0.79 | 0.76 | 0.54 | 0.80 | 0.53 | 0.71 | 0.57 |
 
 In the simulation itself the language layer costs nothing measurable:
-neither wrapper is ever more than 1% slower than the C++ runner, and
+neither wrapper is ever more than -18% slower than the C++ runner, and
 epiworldpy is often faster. Where the C++ runner is slowest, in
 scenarios 01 and 02 at 100,000 agents, the cause is memory allocation in
 the C++ runner, not the wrappers (see scenario 01’s report). Outside the
 simulation the wrappers cost something: at 100,000 agents, building the
-model takes the C++ runner 0.011 seconds, against 0.028 for epiworldR
+model takes the C++ runner 0.018 seconds, against 0.028 for epiworldR
 and 0.033 for epiworldpy, which first convert the edge list into their
 own types.
 
 ### Why the two fastest engines differ
 
 In scenarios 00 to 02, epiworld and ixa are the two fastest engines, and
-epiworld is faster per replicate: in scenario 00, ixa takes 1.4 and 3.9
+epiworld is faster per replicate: in scenario 00, ixa takes 1.2 and 3.2
 times as long as the C++ runner at 10,000 and 100,000 agents. Both
 engines’ daily work follows the outbreak, through push-based
 transmission in epiworld (since 0.16.1, with the push/pull choice
@@ -138,7 +138,7 @@ down about tenfold per decade.
 
 From 100,000 to 1,000,000 agents:
 
-- **The epiworld runners** grow by 3.2 (C++), 2.9 (epiworldR), and 3.7
+- **The epiworld runners** grow by 3.1 (C++), 2.9 (epiworldR), and 3.7
   (epiworldpy) times. Their daily work follows the outbreak; what grows
   is `reset()`, which re-initializes every agent at the start of
   `run()`.
@@ -165,7 +165,7 @@ From 100,000 to 1,000,000 agents:
   every day.
 
 Building the model once from the edge list, which a user pays once per
-network however many replicates follow, takes the C++ runner 0.13
+network however many replicates follow, takes the C++ runner 0.28
 seconds at 1,000,000 agents, several times one of its replicates, and
 EoN and epydemic 3.6 and 3.6 seconds for their NetworkX graphs.
 
@@ -178,8 +178,8 @@ scenario:
 
 | Engine | Vaccine (01 / 00), 10k | Vaccine (01 / 00), 100k | Outputs (02 / 01), 10k | Outputs (02 / 01), 100k |
 |:---|---:|---:|---:|---:|
-| epiworld | 0.50 | 1.02 | 0.99 | 0.99 |
-| epiworld-v1 | 0.48 | 0.85 | 1.00 | 1.01 |
+| epiworld | 0.49 | 1.20 | 1.01 | 1.05 |
+| epiworld-v1 | 0.47 | 0.93 | 1.03 | 0.98 |
 | epiworldR | 0.50 | 0.87 | 1.00 | 1.00 |
 | epiworldpy | 0.50 | 0.81 | 1.00 | 1.00 |
 | covasim | 0.99 | 1.03 | 1.00 | 1.00 |
@@ -229,8 +229,8 @@ MiB:
 
 | Engine | 00 (10k) | 00 (100k) | 01 (10k) | 01 (100k) | 02 (10k) | 02 (100k) | 03 (1M) | 04 (165,865) |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| epiworld | 2 | 5 | 2 | 12 | 2 | 12 | 29 | 54 |
-| epiworld-v1 | 1 | 5 | 2 | 13 | 2 | 13 | 38 | 24 |
+| epiworld | 2 | 4 | 2 | 12 | 2 | 12 | 29 | 54 |
+| epiworld-v1 | 1 | 4 | 2 | 13 | 2 | 13 | 38 | 24 |
 | epiworldR | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 36 |
 | epiworldpy | 1 | 0 | 0 | 1 | 0 | 1 | 43 | 42 |
 | covasim | 5 | 33 | 5 | 42 | 5 | 42 | 289 | 71 |
