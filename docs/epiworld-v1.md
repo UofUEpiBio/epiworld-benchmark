@@ -216,6 +216,14 @@ measure.
 | 6b | 1.0.0+g7d731a6 | 02 | 100,000 | 0.00847, 0.00914 | 1.08 | 0.0118, 0.00946 | 0.81 | 43, 39 | 0.90 | 0.014, 0.014 |
 | 6b | 1.0.0+g7d731a6 | 03 | 1,000,000 | 0.0269, 0.0282 | 1.05 | 0.13, 0.104 | 0.80 | 352, 253 | 0.72 | 0.006, 0.007 |
 | 6b | 1.0.0+g7d731a6 | 04 | 165,865 | 0.191, 0.232 | 1.21 | 0.0149, 0.012 | 0.81 | 90, 52 | 0.57 | 0.622, 0.623 |
+| 7a | 1.0.0+g2d34b4d | 00 | 10,000 | 0.00572, 0.00679 | 1.19 | 0.00152, 0.00125 | 0.82 | 8, 7 | 0.80 | 0.385, 0.397 |
+| 7a | 1.0.0+g2d34b4d | 00 | 100,000 | 0.0103, 0.013 | 1.26 | 0.0183, 0.0121 | 0.66 | 38, 29 | 0.77 | 0.060, 0.060 |
+| 7a | 1.0.0+g2d34b4d | 01 | 10,000 | 0.00274, 0.00315 | 1.15 | 0.00135, 0.00111 | 0.82 | 8, 7 | 0.91 | 0.119, 0.119 |
+| 7a | 1.0.0+g2d34b4d | 01 | 100,000 | 0.0121, 0.012 | 0.99 | 0.0169, 0.0128 | 0.75 | 43, 38 | 0.89 | 0.014, 0.014 |
+| 7a | 1.0.0+g2d34b4d | 02 | 10,000 | 0.00276, 0.0032 | 1.16 | 0.0014, 0.00114 | 0.82 | 8, 8 | 0.96 | 0.119, 0.119 |
+| 7a | 1.0.0+g2d34b4d | 02 | 100,000 | 0.0123, 0.0117 | 0.95 | 0.0169, 0.0122 | 0.72 | 43, 39 | 0.90 | 0.014, 0.014 |
+| 7a | 1.0.0+g2d34b4d | 03 | 1,000,000 | 0.0324, 0.036 | 1.11 | 0.283, 0.164 | 0.58 | 352, 253 | 0.72 | 0.006, 0.007 |
+| 7a | 1.0.0+g2d34b4d | 04 | 165,865 | 0.27, 0.311 | 1.15 | 0.0217, 0.0151 | 0.69 | 90, 52 | 0.57 | 0.622, 0.623 |
 <!-- history:end -->
 
 ## Notes by stage
@@ -656,3 +664,23 @@ runners are unchanged; the reports are re-rendered.
   to 1.21), which has larger outbreaks by design since 6a; the small
   scenarios are 18-21% slower, as they were at Phase 5, before the rule
   changed.
+
+### 7a
+
+epiworld `v1-layers` at `2d34b4db` (Phase 7a: fractional contact weights,
+which thin contacts in every sampler; UofUEpiBio/epiworld#393), against
+epiworld 0.17.1. The runners are unchanged; the reports are re-rendered.
+
+- **No ratio grew by more than 10% from 6b.** Six of the eight simulate
+  ratios fell (by 2.5% to 12%) and two rose: scenario_00 at 100,000 (1.22
+  to 1.26, +3.3%) and scenario_03 (1.05 to 1.11, +5.7%). The scenarios set
+  no fractional weight, so the samplers pay one branch per contact list (a
+  flag read once per sampling call). Both engines ran slower in absolute
+  terms than at 6b (a busier machine); the ratios compare them within the
+  same run.
+- **Results are the same as at 6b.** Every median attack rate is unchanged
+  (scenario_00 at 10,000: 0.397; scenario_04: 0.623): weights 0 and 1 take
+  no random draw.
+- **Against 3d-3b**, the last stage at parity, the simulate ratios are
+  between -1% and +37% (6b: +7% to +44%). The largest is still scenario_04
+  (0.84 to 1.15), whose outbreaks are larger by design since 6a.
